@@ -8,8 +8,8 @@ from io import StringIO
 
 # Config
 load_dotenv()
-genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
-model = genai.GenerativeModel("gemini-2.5-flash")
+genai.configure(api_key=os.getenv("GEMINI_API_KEY"),)
+model = genai.GenerativeModel(os.getenv("MODEL"))
 
 st.set_page_config(page_title="GenAI for Data Engineering", layout="wide")
 
