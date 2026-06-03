@@ -3,13 +3,10 @@ import sqlite3
 import os
 from dotenv import load_dotenv
 
-# Load environment variables
 load_dotenv()
 
-# Configure Gemini API
 genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
 
-# Load Gemini model
 model = genai.GenerativeModel("gemini-2.5-flash")
 
 # Connect to SQLite database
@@ -50,7 +47,6 @@ INSERT OR REPLACE INTO customer
 VALUES (?, ?, ?, ?)
 """, customers)
 
-# Insert sample sales data
 sales = [
     (1, 1, 'Laptop', 1200, '2026-05-27'),
     (2, 2, 'Phone', 800, '2026-05-28'),
@@ -128,10 +124,8 @@ print("\nGenerated SQL Query:\n")
 print(sql_query)
 
 try:
-    # Execute generated query
     cursor.execute(sql_query)
 
-    # Fetch results
     results = cursor.fetchall()
 
     print("\nQuery Results:\n")
@@ -147,5 +141,5 @@ except Exception as e:
     print("\nError executing SQL query:")
     print(e)
 
-# Close connection
+
 conn.close()

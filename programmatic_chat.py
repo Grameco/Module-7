@@ -3,13 +3,10 @@ import json
 import os
 from dotenv import load_dotenv
 
-# Load environment variables from .env
 load_dotenv()
 
-# Configure Gemini API
 genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
 
-# Load Gemini Model
 model = genai.GenerativeModel("gemini-2.5-flash")
 
 # User activity dataset
@@ -20,7 +17,6 @@ User activity:
 - User C purchased a phone worth $800
 """
 
-# Prompt
 prompt = f"""
 Analyze the following user activity logs.
 
@@ -45,10 +41,8 @@ User Activity:
 {user_activity}
 """
 
-# Generate response
 response = model.generate_content(prompt)
 
-# Raw response text
 response_text = response.text.strip()
 
 # Remove markdown formatting if Gemini adds it
@@ -57,5 +51,5 @@ response_text = response_text.replace("```json", "").replace("```", "").strip()
 # Convert string to JSON
 data = json.loads(response_text)
 
-# Pretty print JSON
+# Print JSON
 print(json.dumps(data, indent=4))

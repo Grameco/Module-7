@@ -3,26 +3,19 @@ import pandas as pd
 import os
 from dotenv import load_dotenv
 
-# Load environment variables
 load_dotenv()
 
-# Configure Gemini API
 genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
 
-# Load Gemini model
 model = genai.GenerativeModel("gemini-2.5-flash")
 
-# Read CSV file
 df = pd.read_csv("datasets/customer_data.csv")
 
-# Show original data
 print("\nOriginal Dataset:\n")
 print(df)
 
-# Convert sample data to string
 sample_data = df.to_string(index=False)
 
-# Prompt
 prompt = f"""
 You are a synthetic data generation expert.
 
@@ -40,10 +33,8 @@ Rules:
 - Do not include explanations
 """
 
-# Generate response
 response = model.generate_content(prompt)
 
-# Extract generated text
 generated_data = response.text.strip()
 
 # Clean markdown formatting if present
